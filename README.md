@@ -68,9 +68,9 @@ Everything runs on the screen. Nothing is sent anywhere except the update check 
 | Board | Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 | Waveshare RP2350-Touch-LCD-3.5 |
 | Screen | 3.5" 480×320 touch | 3.5" 480×320 touch |
 | WiFi, web page, API | ✅ | ❌ (no radio) |
-| Speaker alarms | ✅ | ❌ |
+| Speaker alarms | ✅ | Not yet in the firmware |
 | Updates from the web page | ✅ | ❌ (flash over USB) |
-| Hourly and daily history | ✅ (needs the clock from the internet) | ❌ (no date); totals only |
+| Hourly and daily history | ✅ (needs the clock from the internet) | Not yet; totals only |
 | Saved peak, energy and cost | ✅ | ✅ |
 | Flash with the TNA Flasher | ✅ WebSerial | ✅ USB (BOOT mode) |
 
@@ -84,8 +84,6 @@ Telemetry is the point of this project, so **a PSU we can't read isn't supported
 |---|---|
 | HP DPS-1200FB / HSTNS-PL11 (1200 W, common slot) | ✅ Supported |
 | HP common-slot 1500 W | ✅ Works; 240 V mains only |
-| HP DPS-750RB-A (750 W) | 🧪 Untested |
-| HP DPS-750AB-3 / HSTNS-PD29 (750 W) | ❌ Not supported: its rail switches, but it never answers on I²C |
 
 > **There's no fan or temperature control.** The PSU runs its own cooling; the monitor only shows it.
 
@@ -317,7 +315,6 @@ Good for Home Assistant, Grafana, fleet tools, or switching the rail from a scri
 ## What's next 🧪
 
 - **Production breakout board and hat** — the prototypes work; the production run fixes the SDA/SCL order and the hat's enable transistor.
-- **More PSUs** — the DPS-750RB-A and other HP common-slot units, once they're tested. Only PSUs we can read get supported.
 - **Rust port** — the firmware is planned to move from C to Rust, as TNA-OS did.
 
 ---
