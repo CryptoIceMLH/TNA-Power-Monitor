@@ -2,18 +2,18 @@
 
 ### See what your server PSU is really doing. Switch it from across the room.
 
-**Version 0.4.27** · HP common-slot server PSUs · Waveshare ESP32-P4 and RP2350 3.5" touch screens · Free · [Changelog](CHANGELOG.md)
+**Version 0.4.28** · HP common-slot server PSUs · Waveshare ESP32-P4 and RP2350 3.5" touch screens · Free
 
 ---
 
 A cheap HP server PSU is the best 12 V supply a home miner can buy: 94 % efficient, hot-swap, built for 24/7. But out of the box it's a black box. You can't see what it's drawing, how hot it's running, or what it's costing you, and switching it on means jumping a pin.
 
-**TNA Power Monitor turns it into a smart supply.** A 3.5" touch screen sits on the PSU breakout board, reads the PSU's own sensors over I²C, and puts everything on the screen: AC in, DC out, volts, amps, efficiency, temperatures, fan speed, energy and cost. Tap to switch the 12 V rail on. Hold to switch it off. On the ESP32-P4 edition, the same is on your phone or PC over WiFi, with a full web dashboard, a REST API, alarms on a speaker, and a year of energy history.
+**TNA Power Monitor turns it into a smart supply.** A 3.5" touch screen sits on the PSU breakout board, reads the PSU's own sensors over I²C, and puts everything on the screen: AC in, DC out, volts, amps, efficiency, temperatures, fan speed, energy and cost. Tap to switch the 12 V rail on. Hold to switch it off. Alarms sound on the speaker, and a year of energy history is kept. On the ESP32-P4 edition, the same is on your phone or PC over WiFi, with a full web dashboard and a REST API.
 
 No cloud. No account. No app. It runs on the screen itself and answers to nobody but you.
 
 > **⚡ Flash it now → [TNA Flasher](https://lnbits.molonlabe.holdings/tnaflasher/public)**
-> · 🔌 [API reference](API.md) · 🛠 [Build and flash from source](BUILD_AND_FLASH.md)
+> · 🔌 [API reference](API.md)
 
 > **🧪 Honest heads-up:** TNA Power Monitor is under active development. The monitoring, rail
 > control, web dashboard, alarms and updates below are working and in daily use. The **breakout
@@ -40,7 +40,7 @@ Enter your price per kWh, and a cheap rate with its hours if your tariff has one
 Peak, energy and cost are saved to flash every 10 minutes, so a restart or a power cut doesn't wipe them. The ESP32-P4 edition also keeps **one record per hour for 31 days and one per day for a year**: 7-day and 31-day charts, a daily table like an electricity bill, and CSV downloads for a spreadsheet.
 
 **Warnings you can't miss.**
-The status goes amber, and on the ESP32-P4 the speaker sounds, when:
+The status goes amber, and the speaker sounds, when:
 - the load passes 90 % of what your PSUs can deliver;
 - a PSU runs over 85 °C inside;
 - the mains drops under 100 V;
@@ -68,9 +68,9 @@ Everything runs on the screen. Nothing is sent anywhere except the update check 
 | Board | Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5 | Waveshare RP2350-Touch-LCD-3.5 |
 | Screen | 3.5" 480×320 touch | 3.5" 480×320 touch |
 | WiFi, web page, API | ✅ | ❌ (no radio) |
-| Speaker alarms | ✅ | Not yet in the firmware |
+| Speaker alarms | ✅ | ✅ (plug a speaker into the board's speaker socket, J9) |
 | Updates from the web page | ✅ | ❌ (flash over USB) |
-| Hourly and daily history | ✅ (needs the clock from the internet) | Not yet; totals only |
+| Hourly and daily history | ✅ (date from the internet, or set by hand) | ✅ (once the date and clock are set; a battery in the board's RTC socket, J6, keeps them) |
 | Saved peak, energy and cost | ✅ | ✅ |
 | Flash with the TNA Flasher | ✅ WebSerial | ✅ USB (BOOT mode) |
 
@@ -172,6 +172,8 @@ Twelve tiles with every reading: output V, A, W, efficiency; input V, A, W; fan 
 ### History
 Peak DC output, energy (kWh from the mains) and cost since the last reset, what a day and a month would cost at this load, and a graph of the watts. **Reset** starts the counting again from now.
 
+Under the graph: the **last 7 and 31 days** (kWh and cost), once the date and clock are set. **Saved** opens a table of the last 31 days or the last 48 hours (kWh, cost, peak watts), newest first.
+
 ### Settings (the gear)
 | Setting | What it does |
 |---|---|
@@ -181,8 +183,9 @@ Peak DC output, energy (kWh from the mains) and cost since the last reset, what 
 | Brightness | 5–100 % |
 | Flip screen | For a screen mounted the other way up |
 | Screen off after | Never, 1, 5, 15 or 30 minutes; a tap wakes it |
+| Sounds | All alerts on or off, Silence, and a ▶ test and a switch for each sound |
 | WiFi *(ESP32-P4)* | Network status, change WiFi |
-| Clock | Set by hand when not on WiFi; on WiFi it's set from the internet |
+| Clock, Date | Set by hand when not on WiFi; on WiFi they're set from the internet. The RP2350 keeps them through a power cut only with a battery in the board's RTC socket (J6) |
 | Currency, prices, cheap hours | For the cost figures |
 | Demo data | Made-up readings to try the screen; not counted, off after a restart |
 
@@ -207,8 +210,9 @@ The same readings as the screen, with **Rail ON / OFF** buttons, a card per PSU,
   - **Days CSV** and **Hours CSV** download the saved history for a spreadsheet.
   - **Clear saved history** erases every saved hour and day (it asks first).
 
-> Hours and days are only recorded once the clock has been set from the internet, because each
-> record carries its date. A screen that's never on WiFi keeps the running totals only.
+> Hours and days are only recorded once the monitor knows the date and time, because each record
+> carries its date: from the internet on WiFi, or set by hand in Settings (Date and Clock).
+> On the screen, the History page shows the last 7 and 31 days, and **Saved** lists the days and hours.
 
 ### Settings
 PSU size and mains voltage, temperature unit, screen brightness, flip and screen-off, demo data, your tariff, the time zone and clock, the hostname, and the setup hotspot. Press **Save** to apply.
@@ -229,6 +233,8 @@ PSU size and mains voltage, temperature unit, screen brightness, flip and screen
 | Find Me | While Find Me runs; always on |
 
 With the screen off (night), only **Low AC**, **Fan stalled** and **Find Me** sound.
+
+On the screen (both editions, and the only place on the RP2350), the same switches and tests are in Settings → **Sounds**. The RP2350 has no WiFi alert.
 
 ### Network
 WiFi status, signal, IP and MAC address, and **WiFi Setup** to scan for networks and join a different one (the monitor restarts onto it). **Forget WiFi** brings the setup hotspot back.
@@ -253,11 +259,12 @@ Press **Install** next to a newer release. The monitor:
 4. restarts into it. The page shows the progress throughout.
 
 - Your **settings, WiFi, rail state and saved history are kept.**
+- **Going back** to 0.4.27 or older resets the settings to defaults (rail off too): set them again after a downgrade.
 - The new version has to run properly for its first minute. If it doesn't, the monitor **goes back to the previous version** by itself.
 - A release that changes the flash layout is refused, with a message to use the web flasher instead.
 - A full flash with the web flasher or over USB erases the saved history (the settings in that case depend on the release).
 
-The RP2350 edition is updated with the flasher, as in *Flash the firmware*.
+The RP2350 edition is updated with the flasher, as in *Flash the firmware*. Its settings and saved energy are kept; going back to 0.4.27 or older resets the settings.
 
 ---
 
@@ -303,7 +310,7 @@ Good for Home Assistant, Grafana, fleet tools, or switching the rail from a scri
 | The rail turned on by itself at power-up | The rail is restored to how you left it before the power cut. If it switches on with the screen saying OFF, check the display hat's enable transistor. |
 | Can't find the monitor on the network | Check your router's device list, or the screen's Settings → WiFi. Try `http://tna-monitor.local`. |
 | The `TNA-Monitor` hotspot doesn't appear | It's only up when no WiFi is saved, or the saved WiFi can't be joined, and the hotspot is enabled in Settings. |
-| 7 days / 31 days / Daily missing or empty | Those need the ESP32-P4 on WiFi with the clock set from the internet. Records start from then on. |
+| 7 days / 31 days / Daily missing or empty | Those need the date and time: on WiFi, or set in Settings → Date and Clock. Records start from then on. On the RP2350 without an RTC battery, set them again after each power-up. |
 | Energy or cost went back a little after a power cut | Expected: the totals are saved every 10 minutes, so a sudden power cut loses up to the last 10 minutes. |
 | Cost shows `--` | Set a price per kWh in Settings. |
 | "Updating WiFi chip..." and one restart after a flash | Normal, once, after a release that carries new WiFi chip firmware. |
@@ -323,8 +330,6 @@ Good for Home Assistant, Grafana, fleet tools, or switching the rail from a scri
 
 - **⚡ Flash it:** [TNA Flasher](https://lnbits.molonlabe.holdings/tnaflasher/public)
 - **🔌 API reference:** [API.md](API.md)
-- **🛠 Build and flash from source:** [BUILD_AND_FLASH.md](BUILD_AND_FLASH.md)
-- **📋 What changed:** [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
