@@ -2,7 +2,7 @@
 
 ### See what your server PSU is really doing. Switch it from across the room.
 
-**Version 0.4.28** · HP common-slot server PSUs · Waveshare ESP32-P4 and RP2350 3.5" touch screens · Free
+**Version 1.0.0** · HP common-slot server PSUs · Waveshare ESP32-P4 and RP2350 3.5" touch screens · Free
 
 ---
 
@@ -16,8 +16,8 @@ No cloud. No account. No app. It runs on the screen itself and answers to nobody
 > · 🔌 [API reference](API.md)
 
 > **🧪 Honest heads-up:** TNA Power Monitor is under active development. The monitoring, rail
-> control, web dashboard, alarms and updates below are working and in daily use. The **breakout
-> board and display hat are still prototypes**, and anything tagged **🧪** is still being proven.
+> control, web dashboard, alarms and updates below are working and in daily use, on the
+> production breakout board and display hat. Anything tagged **🧪** is still being proven.
 > Where something's still cooking, it says so.
 
 ---
@@ -83,7 +83,7 @@ Telemetry is the point of this project, so **a PSU we can't read isn't supported
 | PSU | Status |
 |---|---|
 | HP DPS-1200FB / HSTNS-PL11 (1200 W, common slot) | ✅ Supported |
-| HP common-slot 1500 W | ✅ Works; 240 V mains only |
+| HP HSTNS-PL33 (1500 W, common slot) | ✅ Works, all readings shown; amps and watts not yet checked against meters, so marked "uncalibrated". 240 V mains only |
 
 > **There's no fan or temperature control.** The PSU runs its own cooling; the monitor only shows it.
 
@@ -91,9 +91,8 @@ Telemetry is the point of this project, so **a PSU we can't read isn't supported
 
 The screen connects to the PSU through the **TNA PSU breakout board (PSUBB)**, which carries the PSU's I²C and enable lines and powers the screen from the PSU's always-on 12 V standby. The ESP32-P4 screen needs its **display hat**, which fits a level shifter for the PSU bus and the enable transistor.
 
-> 🧪 The PSUBB and the hat are prototypes. On the first prototype run, the PSU's SDA and SCL
-> arrive swapped, and the firmware swaps them back for now. This will change when the
-> production boards arrive.
+> From 0.4.32 the firmware expects the production boards, where the PSU's SDA and SCL are wired
+> straight. The first prototype boards had them crossed: keep those on 0.4.31 or earlier.
 
 ---
 
@@ -305,7 +304,7 @@ Good for Home Assistant, Grafana, fleet tools, or switching the rail from a scri
 
 | Symptom | What to do |
 |---|---|
-| Screen says **NO PSU** | Check the PSU is seated and has mains power. With two PSUs, **both** need mains power. The log (System → Logs, or USB) runs a bus check every 30 s and says what it found. |
+| Screen says **NO PSU** | Check the PSU is seated and has mains power. With two PSUs, **both** need mains power. The log (System → Logs, or USB) says what the bus check found whenever the PSU state changes. |
 | Readings fine, but the rail won't switch | **RAIL CONTROL NOT CONNECTED**, or "no response from the PSU": check the EN line on the breakout board. |
 | The rail turned on by itself at power-up | The rail is restored to how you left it before the power cut. If it switches on with the screen saying OFF, check the display hat's enable transistor. |
 | Can't find the monitor on the network | Check your router's device list, or the screen's Settings → WiFi. Try `http://tna-monitor.local`. |
@@ -315,13 +314,12 @@ Good for Home Assistant, Grafana, fleet tools, or switching the rail from a scri
 | Cost shows `--` | Set a price per kWh in Settings. |
 | "Updating WiFi chip..." and one restart after a flash | Normal, once, after a release that carries new WiFi chip firmware. |
 | Update says to use the web flasher | That release changes the flash layout; install it with the [TNA Flasher](https://lnbits.molonlabe.holdings/tnaflasher/public). |
-| The monitor keeps restarting | Flash the newest release with the TNA Flasher, and send the log (System → Logs → download) with your report. |
+| The monitor keeps restarting | On the ESP32-P4, 0.4.30 to 0.4.32 restart a lot with a PSU running: update to 1.0.0 or newer. Otherwise flash the newest release with the TNA Flasher, and send the log (System → Logs → download) with your report. |
 
 ---
 
 ## What's next 🧪
 
-- **Production breakout board and hat** — the prototypes work; the production run fixes the SDA/SCL order and the hat's enable transistor.
 - **Rust port** — the firmware is planned to move from C to Rust, as TNA-OS did.
 
 ---
