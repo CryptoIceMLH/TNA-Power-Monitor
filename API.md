@@ -1,6 +1,6 @@
 # TNA Power Monitor — HTTP API Reference
 
-**Firmware:** v0.4.28 · **Updated:** 2026-12-06 · **Applies to:** TNA Power Monitor, ESP32-P4 edition (Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5)
+**Firmware:** v1.0.0 · **Updated:** 2026-12-29 · **Applies to:** TNA Power Monitor, ESP32-P4 edition (Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5)
 
 This is the REST/JSON API of the TNA Power Monitor. Use it to build dashboards, home automation and fleet tools that read the monitor or control it.
 
@@ -128,7 +128,7 @@ The main snapshot. It holds everything the screen shows, every setting, and the 
 "edition": "esp32p4",
 "board": "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.5",
 "chipRevision": 3.02,
-"version": "0.4.20",
+"version": "1.0.0",
 "hostname": "tna-monitor",
 "hostip": "192.168.1.50",                // the setup hotspot's 192.168.4.1 while in AP mode
 "macAddr": "30:ED:A0:12:34:56",
@@ -204,6 +204,7 @@ There are always **two entries**, like TNA-OS's `boards[]`: slot 0 is the PSU at
   "id": 0,
   "address": "0x5F",
   "present": true,
+  "calibrated": true,        // false: a model not fully benched; values are shown but some use borrowed figures
   "state": "live",           // "empty" | "standby" | "live"
   "hpVin": 241.3, "hpIin": 1.75, "hpPin": 412.6,
   "hpVout": 12.21, "hpIout": 30.4, "hpPout": 371.2,
