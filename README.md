@@ -318,12 +318,6 @@ Good for Home Assistant, Grafana, fleet tools, or switching the rail from a scri
 
 ---
 
-## What's next 🧪
-
-- **Rust port** — the firmware is planned to move from C to Rust, as TNA-OS did.
-
----
-
 ## Resources
 
 - **⚡ Flash it:** [TNA Flasher](https://lnbits.molonlabe.holdings/tnaflasher/public)
